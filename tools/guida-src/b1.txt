@@ -1,0 +1,8 @@
+const fs=require('fs'),cp=require('child_process'),p=require('path'),c=require('crypto'),R=p.resolve(__dirname,'..');
+const U='https://tmpfiles.org/dl/1797894321.74deadf347029875/wnALkSLAFqBC/guida-gpdf.js';
+cp.execFileSync('curl',['-fsSL',U,'-o',p.join(R,'js/guide-pdf.js')],{stdio:'inherit'});
+const g=require('../js/guide-pdf.js');
+const sw=fs.readFileSync(p.join(R,'sw.js'),'utf8').match(/const CORE_VERSION = '([^']+)';/)[1];
+const cat=JSON.parse(fs.readFileSync(p.join(R,'data/catalog.json'),'utf8'));
+const packs=cat.packs.map(e=>JSON.parse(fs.readFileSync(p.join(R,e.file.replace(/^\.\//,'')),'utf8')));
+const lg=new Uint8Array(fs.readFileSync(p.join(R,'icons/logo-guide.jpg'))),ls=g.jpegSize

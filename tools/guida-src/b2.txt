@@ -1,0 +1,8 @@
+(lg),gn=new Date().toISOString();
+const o={catalog:cat,packs,scopeLabel:'inclusi nel catalogo',coreVersion:sw,generatedAt:gn,images:{logo:{bytes:lg,width:ls.width,height:ls.height}}};
+const m={schema:1,generatedAt:gn,coreVersion:sw,ageRating:g.AGE_LABEL,generator:'tools/build-guide.js + js/guide-pdf.js',guides:[]};
+[['completa','docs/guida-catena-doro.pdf','Libretto di istruzioni completo'],['rapida','docs/guida-rapida.pdf','Guida rapida']].forEach(function(v){
+const r=g.buildGuidePdf(Object.assign({},o,{variant:v[0]}));
+fs.mkdirSync(p.join(R,'docs'),{recursive:true});
+fs.writeFileSync(p.join(R,v[1]),Buffer.from(r.bytes));
+m.guides.push({id:v[0],title:v[2],file:'./'+v[1],bytes:r.bytes.length

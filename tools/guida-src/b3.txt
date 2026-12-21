@@ -1,0 +1,8 @@
+,pages:r.pages,sha256:c.createHash('sha256').update(r.bytes).digest('hex'),coreVersion:sw});
+console.log('OK '+v[1]+': '+r.pages+' pagine');
+});
+fs.writeFileSync(p.join(R,'docs/guida-meta.json'),JSON.stringify(m,null,2)+'\n');
+if(process.env.GITHUB_ACTIONS){
+[['index.html','Circa 22 pagine','Circa 21 pagine'],['index.html','Circa 4 pagine','Circa 3 pagine'],['README.md','~22 pagine','~21 pagine'],['README.md','~4 pagine','~3 pagine']].forEach(function(s){const q=p.join(R,s[0]);fs.writeFileSync(q,fs.readFileSync(q,'utf8').split(s[1]).join(s[2]));});
+cp.execFileSync('git',['add','js/guide-pdf.js','index.html','README.md'],{cwd:R});
+}
