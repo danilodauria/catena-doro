@@ -290,6 +290,11 @@
       color: PALETTE.cream,
       align: 'center'
     });
+    doc.text('Scarica sempre la versione piu recente dal pannello Guida del gioco.', PAGE_W / 2, 682, {
+      size: 8.2,
+      color: PALETTE.muted,
+      align: 'center'
+    });
     doc.text("Progetto e testi: Danilo D'Auria - MIT (codice) - CC BY-SA 4.0 (dati dei quiz) - Nessuna affiliazione con i format TV citati.", PAGE_W / 2, 782, {
       size: 7.6,
       color: PALETTE.navy3,
@@ -902,18 +907,18 @@
       fontSize: 8.3
     });
 
-    doc.heading('13.4 Pubblicare su GitHub Pages e controllare Service Worker e guide PDF', 2);
+    doc.heading('13.4 Pubblicare su GitHub Pages e controllare il sito online', 2);
     doc.paragraph(
-      'Il sito pubblico e su https://danilodauria.github.io/catena-doro/ e si aggiorna da solo a ogni push sul branch main. Questi controlli, fatti una volta dopo la pubblicazione o dopo un aggiornamento, confermano che Service Worker e guide PDF funzionano online.',
+      'Il sito pubblico e su https://danilodauria.github.io/catena-doro/. Dopo la pubblicazione, o dopo un aggiornamento, fai questi controlli online.',
       { size: 8.8 }
     );
     stepList(ctx, [
-      { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico, nella radice del branch main. In Settings, poi Pages - Build and deployment, scegli Source: GitHub Actions. I workflow pages.yml e aggiorna-guida.yml fanno il resto.' },
-      { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions del repository i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono finire con la spunta verde. Il lavoro "Il sito serve la versione giusta" controlla online sw.js, pagina e PDF.' },
-      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages in Chrome o Edge. Il footer deve mostrare "Motore v1.4.5" e in Gestione Offline lo stato del Service Worker deve dire Attivo.' },
-      { title: 'Controlla il Service Worker', text: 'Tasto F12, scheda Application: in Service Workers sw.js deve essere "activated and is running" con lo scope della cartella del sito; in Cache Storage compare catena-doro-core-1.4.5 con i file del Motore e le due guide.' },
-      { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi in F12 - Network scegli Offline e ricarica con F5. L\'app si riapre dalla cache e il badge in alto dice Offline.' },
-      { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: lo stato deve dire "Guida aggiornata e pronta" con la versione del Motore. Apri e visiona e Scarica PDF devono funzionare; anche docs/guida-catena-doro.pdf, docs/guida-rapida.pdf e docs/guida-meta.json devono rispondere.' }
+      { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico (branch main). In Settings, poi Pages, scegli Source: GitHub Actions; i due workflow fanno il resto.' },
+      { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono avere la spunta verde; il lavoro finale controlla sw.js, pagina e PDF online.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages. Il footer deve mostrare "Motore v1.4.5" e in Gestione Offline il Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, Application: in Service Workers sw.js deve essere "activated and is running" con lo scope del sito; in Cache Storage c\'e catena-doro-core-1.4.5.' },
+      { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi F12 - Network - Offline e F5: l\'app si riapre dalla cache e il badge dice Offline.' },
+      { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: "Guida aggiornata e pronta". Prova Apri e visiona, Scarica PDF e i link docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.' }
     ]);
     doc.table({
       columns: [
@@ -921,12 +926,12 @@
         { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
       ],
       rows: [
-        ['Versione', 'Il footer mostra "Motore v1.4.5" e Gestione Offline riporta Motore 1.4.5 con Service Worker Attivo.'],
-        ['Service Worker', 'In F12 - Application - Service Workers: sw.js attivo, "activated and is running", scope uguale alla cartella del sito, pagina controllata.'],
-        ['Cache', 'In Cache Storage compare catena-doro-core-1.4.5 con index.html, js, icone, manifest e le due guide PDF in docs/.'],
+        ['Versione', 'Footer "Motore v1.4.5" e Gestione Offline con Motore 1.4.5 e Service Worker Attivo.'],
+        ['Service Worker', 'F12 - Application: sw.js "activated and is running", scope del sito, pagina controllata.'],
+        ['Cache', 'Cache Storage: catena-doro-core-1.4.5 con index.html, js, icone, manifest e le due guide PDF.'],
         ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
-        ['Guide PDF', 'Pannello Libretto PDF: "Guida aggiornata e pronta"; Apri e visiona e Scarica PDF funzionano per libretto e guida rapida; docs/guida-meta.json riporta la stessa versione.'],
-        ['Aggiornamento', 'Dopo una nuova versione ricarica due volte (o F12 - Service Workers - Unregister) e premi Controlla aggiornamenti: footer, Gestione Offline e PDF mostrano la stessa versione.']
+        ['Guide PDF', '"Guida aggiornata e pronta"; Apri e visiona e Scarica PDF ok; docs/guida-meta.json con la stessa versione.'],
+        ['Aggiornamento', 'Nuova versione: ricarica due volte o premi Controlla aggiornamenti; tutte le versioni coincidono.']
       ],
       fontSize: 8.0
     });
@@ -962,7 +967,6 @@
       { title: 'File audio dell\'utente', text: 'Seguono la licenza dichiarata nel campo licenzaAudio del pacchetto. Il pacchetto musicale ufficiale contiene solo melodie originali sintetizzate.' }
     ]);
     doc.callout('Marchi e affiliazione', 'I nomi dei format televisivi citati (L\'Eredita, Affari Tuoi, La Ruota della Fortuna, Reazione a Catena) e i nomi di giochi da tavolo o app (Hitster, SongPop, Sarabanda) appartengono ai rispettivi titolari. Catena d\'Oro e un gioco amatoriale indipendente, non affiliato, sponsorizzato o approvato da tali titolari: i format sono solo fonte di ispirazione.');
-    doc.paragraph('Guida generata il ' + formatDate(ctx.generatedAt) + ' per il Motore ' + ctx.coreVersion + '. Scarica sempre la versione piu recente dal pannello Guida del gioco.', { size: 8.6, italic: true, color: PALETTE.muted });
   }
 
   /* --------------------------------------------------------------------------
@@ -971,7 +975,11 @@
 
   function sectionQuick(ctx) {
     const doc = ctx.doc;
-    doc.newPage(false);
+    /* La prima pagina e gia quella creata dal documento: disegna l'intestazione
+     * come nelle pagine successive, senza aggiungere una pagina vuota. */
+    if (doc.pageNumber === 1 && typeof doc.cfg.header === 'function') {
+      doc.cfg.header(doc, doc.pageNumber);
+    }
     doc.y = 58;
     doc.heading("Guida rapida - Catena d'Oro in 5 minuti", 1);
     doc.paragraph(
@@ -1012,10 +1020,11 @@
     const badgeSize = kit.drawAgeBadge(doc, doc.margin.left, doc.y + 2, 58);
     const tx = doc.margin.left + badgeSize + 14;
     doc.text('Adatto a tutti - equivalente PEGI 3', tx, doc.y + 4, { size: 12.5, bold: true, color: PALETTE.navy });
-    doc.text('Nessuna violenza, nessun linguaggio offensivo, nessuna pubblicita, nessun acquisto in-app, nessun dato personale.', tx, doc.y + 23, { size: 8.6, color: PALETTE.ink });
-    doc.text('In Italia si usa il sistema PEGI; il gioco non ha certificazione ufficiale ed e autodichiarato adatto a tutti (PEGI 3).', tx, doc.y + 36, { size: 8.6, color: PALETTE.ink });
-    doc.text('Sotto i 6 anni: giocare con un adulto che legge le domande. Una partita dura 60-120 minuti.', tx, doc.y + 49, { size: 8.6, color: PALETTE.ink });
-    doc.y += 76;
+    doc.text('Nessuna violenza, nessun linguaggio offensivo, nessuna pubblicita,', tx, doc.y + 23, { size: 8.6, color: PALETTE.ink });
+    doc.text('nessun acquisto in-app, nessun dato personale.', tx, doc.y + 36, { size: 8.6, color: PALETTE.ink });
+    doc.text('In Italia si usa il sistema PEGI; il gioco non ha certificazione ufficiale ed e autodichiarato adatto a tutti (PEGI 3).', tx, doc.y + 51, { size: 8.6, color: PALETTE.ink });
+    doc.text('Sotto i 6 anni: giocare con un adulto che legge le domande. Una partita dura 60-120 minuti.', tx, doc.y + 64, { size: 8.6, color: PALETTE.ink });
+    doc.y += 91;
     doc.heading('5. Offline, aggiornamenti e guida automatica', 2);
     doc.bullets([
       'Dopo il primo caricamento online tutto funziona in modalita aereo: quiz in IndexedDB, Motore in cache, MP3 come Blob.',
@@ -1073,7 +1082,7 @@
         });
       }
     });
-    doc.noFooter = new Set([0]);
+    doc.noFooter = variant === 'completa' ? new Set([0]) : new Set();
 
     const logo = opts.images && opts.images.logo ? doc.addImage(opts.images.logo) : null;
     const ctx = {

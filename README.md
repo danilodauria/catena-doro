@@ -377,8 +377,8 @@ esterne** dallo stesso codice che gira nel browser:
 
 | Guida | File pubblico | Contenuto |
 | --- | --- | --- |
-| Libretto di istruzioni completo | `docs/guida-catena-doro.pdf` | ~22 pagine: copertina con logo, indice, installazione su TV/telefono/tablet, ruoli, le 5 fasi con esempi visivi (ruota, tasselli della frase, pulsanti colorati, schermo segreto, griglia pacchi, linea del tempo, ghigliottina), punteggi, musica, uso offline e aggiornamenti, classificazione per età con riferimenti PEGI/AGCOM, creazione pacchetti, prova rapida del collegamento online con TV e telefono reali e tabella dei controlli, FAQ, crediti |
-| Guida rapida | `docs/guida-rapida.pdf` | ~4 pagine: preparazione in 2 minuti, schema delle 5 fasi, punteggi e consigli per il conduttore, pronta da stampare |
+| Libretto di istruzioni completo | `docs/guida-catena-doro.pdf` | ~21 pagine: copertina con logo, indice, installazione su TV/telefono/tablet, ruoli, le 5 fasi con esempi visivi (ruota, tasselli della frase, pulsanti colorati, schermo segreto, griglia pacchi, linea del tempo, ghigliottina), punteggi, musica, uso offline e aggiornamenti, classificazione per età con riferimenti PEGI/AGCOM, creazione pacchetti, prova rapida del collegamento online con TV e telefono reali e tabella dei controlli, FAQ, crediti |
+| Guida rapida | `docs/guida-rapida.pdf` | ~3 pagine: preparazione in 2 minuti, schema delle 5 fasi, punteggi e consigli per il conduttore, pronta da stampare |
 
 ### Come si aggiornano automaticamente
 
