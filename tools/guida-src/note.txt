@@ -1,0 +1,1 @@
+prova curl https://tmpfiles.org/dl/abc/guida-gpdf.js fine
