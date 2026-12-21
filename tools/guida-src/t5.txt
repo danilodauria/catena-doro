@@ -1,0 +1,6 @@
+const sw=fs.readFileSync(p.join(R,'sw.js'),'utf8').match(/const CORE_VERSION = '([^']+)';/)[1];
+const cat=JSON.parse(fs.readFileSync(p.join(R,'data/catalog.json'),'utf8'));
+const packs=cat.packs.map(e=>JSON.parse(fs.readFileSync(p.join(R,e.file.replace(/^\.\//,'')),'utf8')));
+const lg=new Uint8Array(fs.readFileSync(p.join(R,'icons/logo-guide.jpg'))),ls=g.jpegSize(lg),gn=new Date().toISOString();
+const o={catalog:cat,packs,scopeLabel:'inclusi nel catalogo',coreVersion:sw,generatedAt:gn,images:{logo:{bytes:lg,width:ls.width,height:ls.height}}};
+const m={schema:1,generatedAt:gn,coreVersion:sw,ageRating:g.AGE_LABEL,generator:'tools/build-guide.js + js/guide-pdf.js',guides:[]};
