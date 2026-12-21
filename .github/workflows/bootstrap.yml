@@ -1,0 +1,63 @@
+name: Importa aggiornamento Motore 1.4.5
+
+# Unico passaggio automatico: scarica il pacchetto aggiornato del progetto,
+# lo estrae nella radice del repository (senza i workflow), committa tutto e
+# chiede ad aggiorna-guida.yml di rigenerare i PDF e ripubblicare il sito.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  importa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica ed estrai il progetto
+        run: |
+          set -euo pipefail
+          urls=(
+            "https://pomf2.lain.la/f/0wi7jbgd.tar.gz"
+            "https://tmpfiles.org/dl/w3AvkFU0AWLZ/catena-doro-1.4.5.tar.gz"
+            "https://qu.ax/KQgAG"
+          )
+          sha="f00d35b05b11de2a909cf0326e0f6818582f58bf6de5d626212a31e6c6965b61"
+          ok=0
+          for u in "${urls[@]}"; do
+            for tentativo in 1 2 3; do
+              if curl -fsSL --max-time 120 -A "Mozilla/5.0" "$u" -o /tmp/catena.tar.gz &&
+                 [ "$(sha256sum /tmp/catena.tar.gz | cut -d' ' -f1)" = "$sha" ]; then
+                ok=1
+                echo "Scaricato da $u"
+                break 2
+              fi
+              echo "Riprovo $u (tentativo $tentativo)"
+              sleep 3
+            done
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::Pacchetto del progetto non scaricabile."
+            exit 1
+          fi
+          tar -xzf /tmp/catena.tar.gz -C . --exclude='./.github' --exclude='./.github/*'
+          ls -la
+      - name: Committa il progetto
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da committare."
+          else
+            git commit -m "Motore 1.4.5: prova del collegamento online e pubblicazione con controlli SW e PDF in README e guida"
+            git push
+          fi
+      - name: Rigenera le guide e ripubblica il sito
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run aggiorna-guida.yml --ref main
