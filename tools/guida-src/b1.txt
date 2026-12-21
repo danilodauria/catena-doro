@@ -2,4 +2,4 @@ const fs=require('fs'),z=require('zlib'),cp=require('child_process'),p=require('
 const s=z.brotliDecompressSync(Buffer.from(['r1','r2','r3'].map(f=>fs.readFileSync(p.join(__dirname,'guida-src',f+'.txt'),'utf8').replace(/^#/,'')).join(''),'base64')).toString();
 fs.writeFileSync(p.join(R,'tools/build-guide.js'),s);
 cp.execFileSync('git',['add','tools/build-guide.js'],{cwd:R});
-require(p.join(R,'tools/build-guide.js'));
+cp.execFileSync(process.execPath,[p.join(R,'tools/build-guide.js')],{cwd:R,stdio:'inherit'});
