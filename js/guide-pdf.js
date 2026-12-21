@@ -901,6 +901,35 @@
       ],
       fontSize: 8.3
     });
+
+    doc.heading('13.4 Pubblicare su GitHub Pages e controllare Service Worker e guide PDF', 2);
+    doc.paragraph(
+      'Il sito pubblico e su https://danilodauria.github.io/catena-doro/ e si aggiorna da solo a ogni push sul branch main. Questi controlli, fatti una volta dopo la pubblicazione o dopo un aggiornamento, confermano che Service Worker e guide PDF funzionano online.',
+      { size: 8.8 }
+    );
+    stepList(ctx, [
+      { title: 'Pubblica su GitHub Pages', text: 'Carica il progetto in un repository pubblico, nella radice del branch main. In Settings, poi Pages - Build and deployment, scegli Source: GitHub Actions. I workflow pages.yml e aggiorna-guida.yml fanno il resto.' },
+      { title: 'Controlla che i robot siano verdi', text: 'Nella scheda Actions del repository i workflow "Test e pubblicazione" e "Aggiorna guide PDF" devono finire con la spunta verde. Il lavoro "Il sito serve la versione giusta" controlla online sw.js, pagina e PDF.' },
+      { title: 'Apri il sito con HTTPS', text: 'Apri l\'indirizzo GitHub Pages in Chrome o Edge. Il footer deve mostrare "Motore v1.4.5" e in Gestione Offline lo stato del Service Worker deve dire Attivo.' },
+      { title: 'Controlla il Service Worker', text: 'Tasto F12, scheda Application: in Service Workers sw.js deve essere "activated and is running" con lo scope della cartella del sito; in Cache Storage compare catena-doro-core-1.4.5 con i file del Motore e le due guide.' },
+      { title: 'Prova offline', text: 'In Gestione Offline installa i pacchetti, poi in F12 - Network scegli Offline e ricarica con F5. L\'app si riapre dalla cache e il badge in alto dice Offline.' },
+      { title: 'Controlla le guide PDF', text: 'Apri Libretto PDF: lo stato deve dire "Guida aggiornata e pronta" con la versione del Motore. Apri e visiona e Scarica PDF devono funzionare; anche docs/guida-catena-doro.pdf, docs/guida-rapida.pdf e docs/guida-meta.json devono rispondere.' }
+    ]);
+    doc.table({
+      columns: [
+        { label: 'Controllo', width: 118 },
+        { label: 'Cosa deve succedere', width: doc.contentWidth - 118 }
+      ],
+      rows: [
+        ['Versione', 'Il footer mostra "Motore v1.4.5" e Gestione Offline riporta Motore 1.4.5 con Service Worker Attivo.'],
+        ['Service Worker', 'In F12 - Application - Service Workers: sw.js attivo, "activated and is running", scope uguale alla cartella del sito, pagina controllata.'],
+        ['Cache', 'In Cache Storage compare catena-doro-core-1.4.5 con index.html, js, icone, manifest e le due guide PDF in docs/.'],
+        ['Prova offline', 'Con F12 - Network - Offline e F5 la pagina si riapre, il badge dice Offline e si gioca.'],
+        ['Guide PDF', 'Pannello Libretto PDF: "Guida aggiornata e pronta"; Apri e visiona e Scarica PDF funzionano per libretto e guida rapida; docs/guida-meta.json riporta la stessa versione.'],
+        ['Aggiornamento', 'Dopo una nuova versione ricarica due volte (o F12 - Service Workers - Unregister) e premi Controlla aggiornamenti: footer, Gestione Offline e PDF mostrano la stessa versione.']
+      ],
+      fontSize: 8.0
+    });
   }
 
   function sectionCredits(ctx) {
@@ -993,7 +1022,7 @@
       'In Gestione Offline aggiorni separatamente il Motore di Gioco (Core App) e ogni singolo pacchetto quiz; puoi anche eliminare i quiz che non usi.',
       'Questa guida e generata dai dati reali del gioco e si rigenera da sola a ogni aggiornamento del Motore o dei quiz installati. Le guide pubbliche sono in docs/guida-catena-doro.pdf e docs/guida-rapida.pdf.'
     ]);
-    doc.callout('Se qualcosa non va', 'Niente audio: tocca un pulsante per sbloccare e controlla il volume. App che non parte offline: aprila una volta online. Download bloccato: serve internet solo per scaricare. Collegamento online con telefoni veri: stessa Wi-Fi e internet per pochi secondi; la prova rapida e la tabella dei controlli sono nel capitolo 13 del libretto completo.');
+    doc.callout('Se qualcosa non va', 'Niente audio: tocca un pulsante per sbloccare e controlla il volume. App che non parte offline: aprila una volta online. Download bloccato: serve internet solo per scaricare. Collegamento online con telefoni veri: stessa Wi-Fi e internet per pochi secondi; la prova rapida e la tabella dei controlli sono nel capitolo 13 del libretto completo. Pubblicazione su GitHub Pages e controlli online di Service Worker e guide PDF: paragrafo 13.4.');
   }
 
   /* __SEZIONI_FASI__ */
@@ -1007,7 +1036,7 @@
     const variant = opts.variant === 'rapida' ? 'rapida' : 'completa';
     const catalog = opts.catalog || { packs: [], core: {} };
     const packs = Array.isArray(opts.packs) ? opts.packs : [];
-    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.4.4';
+    const coreVersion = opts.coreVersion || (catalog.core && catalog.core.version) || '1.4.5';
     const generatedAt = opts.generatedAt || new Date().toISOString();
     const title =
       variant === 'completa'
@@ -1352,7 +1381,7 @@
 
   function fileName(variant) {
     const info = GUIDE_VARIANTS[variant] || GUIDE_VARIANTS.completa;
-    return info.baseName + '-v' + (runtime.coreVersion || '1.4.4') + '.pdf';
+    return info.baseName + '-v' + (runtime.coreVersion || '1.4.5') + '.pdf';
   }
 
   function openGuide(variant) {

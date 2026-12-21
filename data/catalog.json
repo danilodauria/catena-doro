@@ -4,10 +4,10 @@
   "core": {
     "id": "core",
     "name": "Motore di Gioco (Core App)",
-    "version": "1.4.4",
+    "version": "1.4.5",
     "releasedAt": "2026-12-21",
     "serviceWorker": "./sw.js",
-    "notes": "Guida aggiornata: nuovo paragrafo 13.1 con la prova rapida del collegamento online tra TV e telefono reali sulla stessa Wi-Fi e tabella 13.2 dei controlli se non si collegano. PDF rigenerati."
+    "notes": "Guida e README aggiornati: prova del collegamento online tra due dispositivi reali e procedura di pubblicazione su GitHub Pages con i controlli online di Service Worker e guide PDF. PDF rigenerati."
   },
   "guides": {
     "completa": {

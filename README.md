@@ -1,6 +1,6 @@
 # Catena d'Oro: TV Party Edition
 
-**Autore:** Danilo D'Auria · **Motore:** v1.4.4 · Codice MIT · Quiz CC BY-SA 4.0
+**Autore:** Danilo D'Auria · **Motore:** v1.4.5 · Codice MIT · Quiz CC BY-SA 4.0
 
 Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 (*L'Eredità*, *Affari Tuoi*, *La Ruota della Fortuna*, *Reazione a Catena*).
@@ -17,7 +17,7 @@ Quiz multiplayer da salotto ispirato ai grandi format televisivi italiani
 - **Aggiornamenti granulari**: il Motore di Gioco (Core App) e i singoli
   pacchetti quiz si aggiornano o eliminano in modo indipendente.
 
-> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.4.4).**
+> **Stato del progetto — STEP 1, 2 e 3 completati (Core 1.4.5).**
 > Il gioco è completo: PWA (manifest + icone + Service Worker), catalogo e
 > quattro pacchetti quiz (tre classici + quello musicale `musica.json`),
 > interfaccia TV/telefono/tavolo (`index.html`, `style.css`, `js/app.js`,
@@ -49,7 +49,7 @@ catena-doro/
 ├── .nojekyll                   # GitHub Pages serve i file così come sono
 ├── style.css                   # [STEP 2] Interfaccia TV 10-foot e controller
 ├── manifest.json               # [STEP 1] Manifest PWA (TV, Android, iOS)
-├── sw.js                       # [STEP 1] Service Worker (Core 1.4.4)
+├── sw.js                       # [STEP 1] Service Worker (Core 1.4.5)
 ├── README.md                   # [STEP 1] Questo file
 ├── LICENSE                     # [STEP 1] MIT (codice) + nota CC BY-SA (dati)
 ├── docs/
@@ -115,12 +115,31 @@ Ogni push sul branch `main` fa partire tutto da solo:
    `icons/logo-guide.jpg` o `tools/build-guide.js`, rigenera i PDF, li committa
    in `docs/` e chiede a `pages.yml` di ripubblicare il sito.
 
-Per pubblicare su un altro account: fai un fork o copia il repository, apri
-**Settings → Pages → Build and deployment** e scegli **Source: GitHub Actions**.
-Il workflow `pages.yml` fa il resto; il branch deve chiamarsi `main`.
+### Procedura di pubblicazione passo passo
+
+1. Carica il progetto in un repository pubblico, nella radice del branch `main`.
+2. Apri **Settings → Pages → Build and deployment** e scegli **Source: GitHub Actions** (non «Deploy from a branch»: il sito lo pubblica il robot).
+3. Fai un push su `main` (oppure avvia a mano **Actions → Test e pubblicazione → Run workflow**).
+4. Il robot `pages.yml` esegue tre lavori: **Verifiche** (sintassi JavaScript; stessa versione in `sw.js`, `data/catalog.json`, `js/storage-updater.js`, `docs/guida-meta.json` e `index.html`; rigenerazione di prova dei PDF), **Pubblicazione** (artefatto senza `.github/` e `tools/`, poi `actions/deploy-pages`) e **Il sito serve la versione giusta** (controlla online `sw.js`, «Motore v…» e i PDF con la stessa impronta sha256 del repository).
+5. Il robot `aggiorna-guida.yml` parte quando cambiano `sw.js`, `js/guide-pdf*.js`, `data/catalog.json`, `data/packs/*.json`, `icons/logo-guide.jpg` o `tools/build-guide.js`: rigenera i PDF, li committa in `docs/` e chiede a `pages.yml` di ripubblicare.
+6. Attendi la spunta verde su entrambi i robot nella scheda **Actions**. Per un altro account: fai un fork o copia il repository e ripeti i punti 1-2; il sito sarà su `https://<utente>.github.io/<repository>/`.
 
 Tutti i percorsi sono relativi: l'app funziona sia in radice sia in una
 sottocartella come quella di GitHub Pages.
+
+### Controlli online: Service Worker e guide PDF
+
+Dopo la pubblicazione, o dopo un aggiornamento, apri il sito in Chrome o Edge e fai questi controlli (F12 → **Application**):
+
+| Controllo | Cosa deve succedere |
+| --- | --- |
+| Versione | Il footer mostra «Motore v1.4.5» e in **Gestione Offline → Stato del gioco** il Service Worker è «Attivo» e il catalogo è «v1.4.5». |
+| Service Worker | In **Service Workers** c'è `sw.js` con stato *activated and is running* e scope uguale alla cartella del sito; la pagina è controllata (`navigator.serviceWorker.controller` presente). |
+| Cache | In **Cache Storage** compare `catena-doro-core-1.4.5` con i file del Motore (`index.html`, `style.css`, `js/*`, icone, `manifest.json`) e le due guide in `docs/`; dopo aver scaricato i quiz compaiono anche `catena-doro-packs` e `catena-doro-meta`. |
+| Prova offline | In **Gestione Offline** installa i pacchetti, poi F12 → **Network** → **Offline** e ricarica con F5: l'app si riapre dalla cache, il badge dice «Offline» e si gioca. |
+| Guide PDF | Nel pannello **Libretto PDF** lo stato è «Guida aggiornata e pronta» con la versione del Motore; **Apri e visiona** e **Scarica PDF** funzionano per libretto e guida rapida. |
+| Link diretti | `docs/guida-catena-doro.pdf`, `docs/guida-rapida.pdf` e `docs/guida-meta.json` rispondono 200 sotto l'indirizzo del sito e `guida-meta.json` riporta la stessa versione. |
+| Aggiornamento | Nuova versione: ricarica due volte (o F12 → Service Workers → Unregister) e premi **Controlla aggiornamenti**; la guida si rigenera da sola e la versione coincide in footer, Gestione Offline e PDF. |
 
 > **Nota HTTPS**: il Service Worker richiede HTTPS (o `http://localhost`).
 > GitHub Pages fornisce HTTPS in automatico, quindi l'installazione PWA e il
@@ -223,6 +242,30 @@ senza bloccare il gioco o il Tavolo unico.
 - La TV è l'unica autorità: valida le mosse, gestisce turni, timer e punti; il
 telefono invia solo azioni (`letter`, `solve`, `pacco_pick`, ecc.).
 
+### Prova del collegamento online con due dispositivi reali (stessa Wi-Fi)
+
+Servono una TV (o un PC) e un telefono sulla stessa Wi-Fi, con internet attivo per pochi secondi: serve solo per l'abbinamento. Dopo, i dati di gioco passano direttamente tra i due dispositivi.
+
+1. Apri l'indirizzo GitHub Pages del gioco sulla TV e scegli **Regia TV**: il badge rete deve dire **Rete: online + locale**. Trascrivi il codice di 4 lettere.
+2. Apri lo stesso indirizzo sul telefono, scegli **Smartphone · Telecomando**, scrivi codice e nome e premi **Collegati alla TV**.
+3. Entro 1-2 secondi il telefono mostra **Collegato alla TV - rete online** e sulla TV compare il giocatore. Ripeti con un secondo telefono.
+4. Premi **Inizia la partita** e controlla che punteggi e schermate restino allineati. Prova anche: il telefono esce con **Cambia ruolo**, sparisce dalla TV e rientra con il codice.
+
+Se non si collegano:
+
+| Cosa vedi | Causa probabile | Cosa fare |
+| --- | --- | --- |
+| TV: «Rete: solo locale (niente internet...)» | La TV non raggiunge il broker di segnalazione (manca internet, VPN, proxy o firewall). | Prova un altro sito sulla TV, spegni VPN e proxy, riprova da un'altra rete (ad esempio l'hotspot del telefono). Senza internet resta il Tavolo unico. |
+| Telefono: «Nessuna TV ha risposto con il codice...» | Codice sbagliato, TV non in sala d'attesa, telefono senza internet o rete che blocca il collegamento diretto. | Ricontrolla il codice (4 caratteri, senza I e O), la sala d'attesa e internet sul telefono; spegni la VPN e usa la stessa Wi-Fi. |
+| Telefono: «Il codice stanza deve avere 4 caratteri...» | Codice incompleto o con simboli. | Scrivi 4 lettere o numeri, per esempio `ABCD`. |
+| Telefono: «La stanza è piena (massimo 8 giocatori)» | Ci sono già 8 giocatori collegati. | Attendi oppure riapri la Regia TV per un nuovo codice. |
+| Telefono: «Ingresso rifiutato dalla TV» | La TV ha cambiato ruolo o chiuso la stanza. | Tieni la TV sulla sala d'attesa e riprova con il codice mostrato. |
+| Telefono: «Connessione con la TV interrotta» | TV chiusa, schermo spento, Wi-Fi caduta o rete che blocca il traffico diretto. | Tieni lo schermo della TV acceso e avvicina i dispositivi alla Wi-Fi; rientra con il codice. |
+| Telefono: «La TV ha chiuso la stanza» | La TV è uscita dalla sala d'attesa. | Riapri la sala d'attesa sulla TV e usa il nuovo codice. |
+| Si collega, ma il canale non regge | Wi-Fi aziendale o ospite, reti diverse o 4G con firewall. | Usa la stessa Wi-Fi di casa oppure gioca in Tavolo unico. |
+
+La stessa prova, in forma breve, è nel libretto PDF al paragrafo 13.1, con la tabella dei controlli 13.2.
+
 ---
 
 ## Neura, la conduttrice virtuale (opzionale, spenta di default)
@@ -318,10 +361,10 @@ qualsiasi altro percorso.
 - `data/catalog.json` → `core.version`
 - `js/storage-updater.js` (STEP 2) → `CORE_VERSION`
 
-Versione attuale del Core: `1.4.4` (include la fase musicale, le guide PDF,
+Versione attuale del Core: `1.4.5` (include la fase musicale, le guide PDF,
 gli STEP 3 completi, Neura e il collegamento online verificato).
 Quando si pubblica una nuova versione del Core, questi tre valori vanno
-incrementati insieme (es. `1.4.4` → `1.4.5`). Ogni pacchetto quiz ha invece la
+incrementati insieme (es. `1.4.5` → `1.4.5`). Ogni pacchetto quiz ha invece la
 propria `version`: basta cambiare quella nel file del pacchetto e in
 `catalog.json` per far comparire l'aggiornamento nel pannello.
 
@@ -334,7 +377,7 @@ esterne** dallo stesso codice che gira nel browser:
 
 | Guida | File pubblico | Contenuto |
 | --- | --- | --- |
-| Libretto di istruzioni completo | `docs/guida-catena-doro.pdf` | ~21 pagine: copertina con logo, indice, installazione su TV/telefono/tablet, ruoli, le 5 fasi con esempi visivi (ruota, tasselli della frase, pulsanti colorati, schermo segreto, griglia pacchi, linea del tempo, ghigliottina), punteggi, musica, uso offline e aggiornamenti, classificazione per età con riferimenti PEGI/AGCOM, creazione pacchetti, prova rapida del collegamento online con TV e telefono reali e tabella dei controlli, FAQ, crediti |
+| Libretto di istruzioni completo | `docs/guida-catena-doro.pdf` | ~22 pagine: copertina con logo, indice, installazione su TV/telefono/tablet, ruoli, le 5 fasi con esempi visivi (ruota, tasselli della frase, pulsanti colorati, schermo segreto, griglia pacchi, linea del tempo, ghigliottina), punteggi, musica, uso offline e aggiornamenti, classificazione per età con riferimenti PEGI/AGCOM, creazione pacchetti, prova rapida del collegamento online con TV e telefono reali e tabella dei controlli, FAQ, crediti |
 | Guida rapida | `docs/guida-rapida.pdf` | ~4 pagine: preparazione in 2 minuti, schema delle 5 fasi, punteggi e consigli per il conduttore, pronta da stampare |
 
 ### Come si aggiornano automaticamente
