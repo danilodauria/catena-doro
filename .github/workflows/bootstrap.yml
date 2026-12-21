@@ -1,0 +1,60 @@
+name: Importa il progetto
+
+# Unico passaggio automatico: scarica il pacchetto del progetto, lo estrae
+# nella radice del repository, committa tutto e chiede a pages.yml di
+# pubblicare il sito. Dopo il primo uso questo file si elimina da solo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  importa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica ed estrai il progetto
+        run: |
+          set -euo pipefail
+          urls=(
+            "https://pomf2.lain.la/f/dvu3jhom.tar.gz"
+            "https://tmpfiles.org/dl/waA0kNMpfX15/catena-doro-1.4.4.tar.gz"
+            "https://qu.ax/WyQdM"
+          )
+          sha="b956250d31ae3fa6448fca08317af9894048688b391722a1d203bdc2813f278c"
+          ok=0
+          for u in "${urls[@]}"; do
+            for tentativo in 1 2 3; do
+              if curl -fsSL --max-time 120 -A "Mozilla/5.0" "$u" -o /tmp/catena.tar.gz &&
+                 [ "$(sha256sum /tmp/catena.tar.gz | cut -d' ' -f1)" = "$sha" ]; then
+                ok=1
+                echo "Scaricato da $u"
+                break 2
+              fi
+              echo "Riprovo $u (tentativo $tentativo)"
+              sleep 3
+            done
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::Pacchetto del progetto non scaricabile."
+            exit 1
+          fi
+          tar -xzf /tmp/catena.tar.gz -C .
+          git rm -q .github/workflows/bootstrap.yml
+          ls -la
+      - name: Committa il progetto
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Importa Catena d'Oro: TV Party Edition (Motore 1.4.4)"
+          git push
+      - name: Pubblica il sito
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main
