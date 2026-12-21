@@ -1,8 +1,9 @@
 name: Importa il progetto
 
 # Unico passaggio automatico: scarica il pacchetto del progetto, lo estrae
-# nella radice del repository, committa tutto e chiede a pages.yml di
-# pubblicare il sito. Dopo il primo uso questo file si elimina da solo.
+# nella radice del repository e committa tutto tranne i workflow, che vengono
+# aggiunti subito dopo con il token dell'utente. Dopo il primo uso questo file
+# viene rimosso.
 on:
   push:
     branches: [main]
@@ -10,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   importa:
@@ -43,8 +43,7 @@ jobs:
             echo "::error::Pacchetto del progetto non scaricabile."
             exit 1
           fi
-          tar -xzf /tmp/catena.tar.gz -C .
-          git rm -q .github/workflows/bootstrap.yml
+          tar -xzf /tmp/catena.tar.gz -C . --exclude='./.github' --exclude='./.github/*'
           ls -la
       - name: Committa il progetto
         run: |
@@ -54,7 +53,3 @@ jobs:
           git add -A
           git commit -m "Importa Catena d'Oro: TV Party Edition (Motore 1.4.4)"
           git push
-      - name: Pubblica il sito
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run pages.yml --ref main
