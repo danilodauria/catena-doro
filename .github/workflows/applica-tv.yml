@@ -1,0 +1,25 @@
+name: applica-tv
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/applica-tv.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Scarica e applica
+        run: |
+          set -e
+          curl -sSL -o /tmp/pack.tar.gz "https://tmpfiles.org/dl/1798469958.934f58ec7a4eb946/wgAC8qsjuitH/doro.tar.gz"
+          echo "4d39dbeebd0f5b2af109b091a72aae57cefed0108f57db55f41a5c8c05423655  /tmp/pack.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/pack.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ripresa automatica della partita (Core 1.11.0)"
+          git push
